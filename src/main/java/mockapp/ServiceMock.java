@@ -8,30 +8,27 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.ExampleObject;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import tools.jackson.databind.json.JsonMapper;
 
-import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiOperation;
-import io.swagger.annotations.ApiParam;
-import io.swagger.annotations.Example;
-import io.swagger.annotations.ExampleProperty;
-
-@Api(value = "ServiceMock")
+@Tag(name = "ServiceMock")
 @RestController
 public class ServiceMock {
 
-	private ObjectMapper objectMapper = new ObjectMapper();
+	private JsonMapper objectMapper = JsonMapper.builderWithJackson2Defaults().build();
 
-	@ApiOperation(value = "Simula processo de back-end")
+	@Operation(summary = "Simula processo de back-end")
 	@PostMapping("/app")
 	public Info runMockService(@RequestBody(required = false)
-	 @ApiParam(
-			    name =  "request",
-			    value = "JSON com a espera em segundos",
-			    examples = @Example(value = { 
-			    		@ExampleProperty(value=" \"{name: nome,esperaEmSegundos:1}\"")
-			    }),
-			    required = true) String request) throws InterruptedException {
+	 @io.swagger.v3.oas.annotations.parameters.RequestBody(
+			    description = "JSON com a espera em segundos",
+			    required = true,
+			    content = @Content(mediaType = "application/json",
+			    		examples = @ExampleObject("{\"name\":\"teste de API\",\"esperaEmSegundos\":1}"))
+			    ) String request) throws InterruptedException {
 
 		if (request != null)
 			System.out.println("Request recebida = " + request);
